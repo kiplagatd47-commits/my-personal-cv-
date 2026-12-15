@@ -1,68 +1,103 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Personal CV</title>
+    <title>Contacts - My Personal CV</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        nav a {
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            color: darkblue;
+        }
+
+        input, textarea {
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        input[type="submit"] {
+            background-color: darkblue;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: navy;
+        }
+    </style>
 </head>
 
 <body>
 
 <nav>
-<a href="index.html">Home</a>
-<a href="experience.html">Personal experience</a>
-<a href="contact.html">Contacts</a>
-<a href="hobbies.html">Hobbies</a>
+    <a href="index.html">Home</a>
+    <a href="experience.html">Personal Experience</a>
+    <a href="contact.html">Contacts</a>
+    <a href="hobbies.html">Hobbies</a>
 </nav>
 
 <hr>
 
 <h2>MY CONTACT INFORMATION</h2>
 
+<h2>Dennis Kiplagat</h2>
 
-    <h2>Dennis Kiplagat</h2>
+<p>
+    <strong>Contacts:</strong>
+    +254110869178 / +25413432495
+</p>
 
-
-    <p>
-        <strong>Contacts:</strong>
-        +254110869178 / +25413432495
-    </p>
-<a href="mailto:kiplagatd47@gmail.com">
-
-kiplagatd47@gmail.com</a>
-
+<p>
+    <a href="mailto:kiplagatd47@gmail.com">
+        kiplagatd47@gmail.com
+    </a>
+</p>
 
 <hr>
-    <marquee direction="right">
-<font size="7">DENNIS KIPlAGAT</font>
-</marquee>
 
+<marquee direction="right">
+    <font size="7">DENNIS KIPLAGAT</font>
+</marquee>
 
 <h2>CONTACT ME</h2>
 
-<form action="https://formsubmit.co/kiplagatd47@gmail.com"
+<form id="contactForm"
+action="https://formsubmit.co/kiplagatd47@gmail.com"
 method="POST">
 
     <p>
         <label>Enter your Name:</label><br>
-        <input type="text" name="name"
+        <input type="text" id="name" name="name"
         placeholder="Your Name" required>
     </p>
 
     <p>
         <label>E-mail Address:</label><br>
-        <input type="email" name="email"
+        <input type="email" id="email" name="email"
         placeholder="Your Email" required>
     </p>
 
     <p>
         <label>Message Subject:</label><br>
-        <input type="text" name="subject"
-        placeholder="Subject">
+        <input type="text" id="subject" name="subject"
+        placeholder="Subject" required>
     </p>
 
     <p>
         <label>Enter your Message:</label><br>
-        <textarea name="message" rows="10"
-        cols="50" placeholder="Write your message here..."
+        <textarea id="message" name="message"
+        rows="10" cols="50"
+        placeholder="Write your message here..."
         required></textarea>
     </p>
 
@@ -83,6 +118,49 @@ method="POST">
     <input type="submit" value="Send">
 
 </form>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let subject = document.getElementById("subject").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    // Validate name
+    if (name.length < 3) {
+        alert("Name must contain at least 3 characters.");
+        event.preventDefault();
+        return;
+    }
+
+    // Validate email
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        alert("Please enter a valid email address.");
+        event.preventDefault();
+        return;
+    }
+
+    // Validate subject
+    if (subject.length < 3) {
+        alert("Subject must contain at least 3 characters.");
+        event.preventDefault();
+        return;
+    }
+
+    // Validate message
+    if (message.length < 10) {
+        alert("Message must contain at least 10 characters.");
+        event.preventDefault();
+        return;
+    }
+
+    alert("Your message is being submitted. Thank you!");
+
+});
+</script>
 
 <hr>
 
